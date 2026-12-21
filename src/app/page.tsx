@@ -11,7 +11,7 @@ import { extractCategories, getTrips } from "@/lib/trips";
 export default async function HomePage() {
   const trips = await getTrips();
   const categories = extractCategories(trips);
-
+ 
   const minPrice =
     trips.length > 0 ? Math.min(...trips.map((t) => t.adultPrice)) : 20;
   const maxPrice =
