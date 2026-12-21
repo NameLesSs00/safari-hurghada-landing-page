@@ -103,6 +103,7 @@ export default async function HomePage() {
           latitude: siteConfig.contact.geo.latitude,
           longitude: siteConfig.contact.geo.longitude,
         },
+        hasMap: siteConfig.contact.mapsUrl,
         contactPoint: {
           "@type": "ContactPoint",
           telephone: siteConfig.contact.phoneDisplay,

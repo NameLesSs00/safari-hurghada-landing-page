@@ -45,7 +45,11 @@ export const metadata: Metadata = {
     address: true,
   },
   alternates: {
-    canonical: "/",
+    canonical: siteConfig.url,
+    languages: {
+      en: siteConfig.url,
+      "x-default": siteConfig.url,
+    },
   },
   icons: {
     icon: [
