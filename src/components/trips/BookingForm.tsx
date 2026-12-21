@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import type { Trip } from "@/types/trip";
+import { formatMoney } from "@/lib/format";
 import { bookingWhatsappUrl } from "@/lib/whatsapp";
 import { UsersIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { DatePicker } from "@/components/ui/DatePicker";
@@ -33,7 +34,8 @@ export function BookingForm({
   const [phone, setPhone] = useState("");
   const [tripDate, setTripDate] = useState("");
   const [minDate, setMinDate] = useState("");
-  const [guests, setGuests] = useState(2);
+  const [adults, setAdults] = useState(2);
+  const [children, setChildren] = useState(0);
   const [email, setEmail] = useState("");
   const [pickupLocation, setPickupLocation] = useState("");
   const [hotelName, setHotelName] = useState("");
@@ -50,13 +52,15 @@ export function BookingForm({
     setMinDate(getTomorrowIso());
   }, []);
 
-  const totalEstimate = `€${trip.price.amount * guests}`;
+  const totalAmount = adults * trip.adultPrice + children * trip.childPrice;
+  const totalEstimate = formatMoney(totalAmount, trip.currency);
 
   const resetForm = () => {
     setFullName("");
     setPhone("");
     setTripDate("");
-    setGuests(2);
+    setAdults(2);
+    setChildren(0);
     setEmail("");
     setPickupLocation("");
     setHotelName("");
@@ -104,7 +108,8 @@ export function BookingForm({
       fullName: trimmedName,
       phone: trimmedPhone,
       tripDate,
-      guests,
+      adults,
+      children,
       email: trimmedEmail || undefined,
       pickupLocation: pickupLocation.trim() || undefined,
       hotelName: hotelName.trim() || undefined,
@@ -113,41 +118,58 @@ export function BookingForm({
     });
 
     window.open(url, "_blank", "noopener,noreferrer");
+    const guestSummary =
+      children > 0
+        ? `${adults} ${adults === 1 ? "adult" : "adults"}, ${children} ${children === 1 ? "child" : "children"}`
+        : `${adults} ${adults === 1 ? "adult" : "adults"}`;
     toast.success("Opening WhatsApp with your booking details!", {
-      description: `${trip.title} on ${tripDate} for ${guests} ${guests === 1 ? "guest" : "guests"}.`,
+      description: `${trip.title} on ${tripDate} (${guestSummary}).`,
     });
     resetForm();
     onSuccess?.();
   };
 
   const inputBase =
-    "mt-1 h-9.5 w-full rounded-xl border border-ink-300/60 bg-white px-3 text-sm text-ink-900 transition outline-none focus:border-sea-500 focus:ring-2 focus:ring-sea-500/20";
+    "mt-1 h-9.5 w-full rounded-xl border border-ink-300/70 bg-white px-3 text-sm text-ink-900 transition outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20";
   const inputError =
-    "mt-1 h-9.5 w-full rounded-xl border border-coral-500 bg-coral-50/40 px-3 text-sm text-ink-900 transition outline-none focus:ring-2 focus:ring-coral-500/20";
+    "mt-1 h-9.5 w-full rounded-xl border border-brand-600 bg-brand-50/50 px-3 text-sm text-ink-900 transition outline-none focus:ring-2 focus:ring-brand-500/20";
 
   return (
     <form onSubmit={handleSubmit} noValidate className={compact ? "space-y-3" : "space-y-4"}>
-      {/* Guests stepper + Trip Date (matching symmetrical cards) */}
+      {/* Trip Date + Adults & Children Steppers */}
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-sea-900/10 bg-sea-50/70 px-3.5 py-2.5">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-sea-600 shadow-2xs">
+        <DatePicker
+          id={`${idPrefix}-date`}
+          label="Trip Date"
+          required
+          value={tripDate}
+          availableDays={trip.availableDays}
+          onChange={(nextDate) => {
+            setTripDate(nextDate);
+            if (errors.tripDate) setErrors((p) => ({ ...p, tripDate: undefined }));
+          }}
+          error={errors.tripDate}
+        />
+
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-ocean-900/10 bg-surface-100 px-3.5 py-2.5">
+          <div className="flex items-center gap-2">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand-500 shadow-2xs">
               <UsersIcon className="h-4 w-4" />
             </span>
             <div className="leading-tight">
-              <p className="text-xs font-semibold text-ink-900">Guests</p>
+              <p className="text-xs font-semibold text-ink-900">Adults</p>
               <p className="text-[11px] text-ink-500">
-                Total: <strong className="text-coral-600">{totalEstimate}</strong>
+                {formatMoney(trip.adultPrice, trip.currency)} each
               </p>
             </div>
           </div>
-          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-sea-900/10 bg-white p-0.5 shadow-xs">
+          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ocean-900/10 bg-white p-0.5 shadow-xs">
             <button
               type="button"
-              aria-label="Decrease guests"
-              disabled={guests <= 1}
-              onClick={() => setGuests((g) => Math.max(1, g - 1))}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-sand-100 text-sm font-bold text-ink-900 transition hover:bg-sea-100 hover:text-sea-800 disabled:opacity-40"
+              aria-label="Decrease adults"
+              disabled={adults <= 1}
+              onClick={() => setAdults((a) => Math.max(1, a - 1))}
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-100 text-sm font-bold text-ink-900 transition hover:bg-brand-50 hover:text-brand-600 disabled:opacity-40"
             >
               −
             </button>
@@ -155,38 +177,71 @@ export function BookingForm({
               aria-live="polite"
               className="min-w-[2ch] text-center text-xs font-extrabold text-ink-900"
             >
-              {guests}
+              {adults}
             </span>
             <button
               type="button"
-              aria-label="Increase guests"
-              disabled={guests >= 20}
-              onClick={() => setGuests((g) => Math.min(20, g + 1))}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-sea-500 text-sm font-bold text-white transition hover:bg-sea-600 disabled:opacity-40"
+              aria-label="Increase adults"
+              disabled={adults >= 20}
+              onClick={() => setAdults((a) => Math.min(20, a + 1))}
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-sm font-bold text-white transition hover:bg-brand-600 disabled:opacity-40"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Children stepper + Live Total bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ocean-900/10 bg-surface-100 px-3.5 py-2">
+        <div className="flex items-center gap-2.5">
+          <div className="leading-tight">
+            <p className="text-xs font-semibold text-ink-900">
+              Children{" "}
+              <span className="font-normal text-ink-500">
+                ({formatMoney(trip.childPrice, trip.currency)} each)
+              </span>
+            </p>
+          </div>
+          <div className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ocean-900/10 bg-white p-0.5 shadow-xs">
+            <button
+              type="button"
+              aria-label="Decrease children"
+              disabled={children <= 0}
+              onClick={() => setChildren((c) => Math.max(0, c - 1))}
+              className="flex h-6.5 w-6.5 items-center justify-center rounded-full bg-surface-100 text-sm font-bold text-ink-900 transition hover:bg-brand-50 hover:text-brand-600 disabled:opacity-40"
+            >
+              −
+            </button>
+            <span
+              aria-live="polite"
+              className="min-w-[2ch] text-center text-xs font-extrabold text-ink-900"
+            >
+              {children}
+            </span>
+            <button
+              type="button"
+              aria-label="Increase children"
+              disabled={children >= 15}
+              onClick={() => setChildren((c) => Math.min(15, c + 1))}
+              className="flex h-6.5 w-6.5 items-center justify-center rounded-full bg-ocean-600 text-sm font-bold text-white transition hover:bg-ocean-700 disabled:opacity-40"
             >
               +
             </button>
           </div>
         </div>
 
-        <DatePicker
-          id={`${idPrefix}-date`}
-          label="Trip Date"
-          required
-          value={tripDate}
-          onChange={(nextDate) => {
-            setTripDate(nextDate);
-            if (errors.tripDate) setErrors((p) => ({ ...p, tripDate: undefined }));
-          }}
-          error={errors.tripDate}
-        />
+        <p className="text-xs font-semibold text-ink-500">
+          Estimated total:{" "}
+          <strong className="text-sm font-extrabold text-brand-600">{totalEstimate}</strong>
+        </p>
       </div>
 
       {/* Name + Phone */}
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${idPrefix}-name`} className="block text-xs font-semibold text-ink-900">
-            Full Name <span className="text-coral-500">*</span>
+            Full Name <span className="text-brand-500">*</span>
           </label>
           <input
             id={`${idPrefix}-name`}
@@ -202,13 +257,13 @@ export function BookingForm({
             className={errors.fullName ? inputError : inputBase}
           />
           {errors.fullName && (
-            <p className="mt-0.5 text-[11px] font-medium text-coral-600">{errors.fullName}</p>
+            <p className="mt-0.5 text-[11px] font-medium text-brand-600">{errors.fullName}</p>
           )}
         </div>
 
         <div>
           <label htmlFor={`${idPrefix}-phone`} className="block text-xs font-semibold text-ink-900">
-            Phone / WhatsApp <span className="text-coral-500">*</span>
+            Phone / WhatsApp <span className="text-brand-500">*</span>
           </label>
           <input
             id={`${idPrefix}-phone`}
@@ -224,7 +279,7 @@ export function BookingForm({
             className={errors.phone ? inputError : inputBase}
           />
           {errors.phone && (
-            <p className="mt-0.5 text-[11px] font-medium text-coral-600">{errors.phone}</p>
+            <p className="mt-0.5 text-[11px] font-medium text-brand-600">{errors.phone}</p>
           )}
         </div>
       </div>
@@ -248,7 +303,7 @@ export function BookingForm({
             className={errors.email ? inputError : inputBase}
           />
           {errors.email && (
-            <p className="mt-0.5 text-[11px] font-medium text-coral-600">{errors.email}</p>
+            <p className="mt-0.5 text-[11px] font-medium text-brand-600">{errors.email}</p>
           )}
         </div>
 
@@ -261,7 +316,7 @@ export function BookingForm({
             type="text"
             value={pickupLocation}
             onChange={(e) => setPickupLocation(e.target.value)}
-            placeholder="Marina, El Mamsha..."
+            placeholder="Hurghada, Sahl Hasheesh..."
             className={inputBase}
           />
         </div>
@@ -307,8 +362,8 @@ export function BookingForm({
           rows={2}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Preferred date, kids ages, or special requests..."
-          className="mt-1 w-full rounded-xl border border-ink-300/60 bg-white px-3 py-2 text-sm text-ink-900 transition outline-none focus:border-sea-500 focus:ring-2 focus:ring-sea-500/20"
+          placeholder="Special requests, dietary needs, or questions..."
+          className="mt-1 w-full rounded-xl border border-ink-300/70 bg-white px-3 py-2 text-sm text-ink-900 transition outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
         />
       </div>
 

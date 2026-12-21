@@ -27,16 +27,22 @@ export function SocialSvg({ name, className = "h-5 w-5" }: { name: SocialIcon; c
           <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
         </svg>
       );
-    case "tiktok":
+    case "tripadvisor":
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-          <path d="M19.32 6.55a4.83 4.83 0 0 1-3.44-1.42 4.85 4.85 0 0 1-1.39-3.13h-3.17v13.15a2.78 2.78 0 1 1-2.78-2.78c.28 0 .55.04.81.12V9.25a5.96 5.96 0 1 0 5.14 5.9V8.53a7.95 7.95 0 0 0 4.83 1.62V6.55Z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+          <circle cx="7.5" cy="13.5" r="3.5" />
+          <circle cx="16.5" cy="13.5" r="3.5" />
+          <circle cx="7.5" cy="13.5" r="1" fill="currentColor" stroke="none" />
+          <circle cx="16.5" cy="13.5" r="1" fill="currentColor" stroke="none" />
+          <path d="M2 10.5c2.2-1.7 5.8-2.8 10-2.8s7.8 1.1 10 2.8" />
+          <path d="m12 15-1.3 2.5L12 19l1.3-1.5L12 15Z" fill="currentColor" stroke="none" />
         </svg>
       );
-    case "youtube":
+    case "globe":
       return (
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-          <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.2 28.9 28.9 0 0 0 2 12a28.9 28.9 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.9 28.9 0 0 0 22 12a28.9 28.9 0 0 0-.42-4.81ZM10 15.15V8.85L15.45 12 10 15.15Z" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z" />
         </svg>
       );
   }

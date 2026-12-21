@@ -51,7 +51,7 @@ export function Modal({ open, onClose, title, size = "md", children }: ModalProp
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-sea-950/75 backdrop-blur-xs"
+            className="fixed inset-0 bg-ocean-950/75 backdrop-blur-xs"
           />
 
           <motion.div
@@ -71,7 +71,7 @@ export function Modal({ open, onClose, title, size = "md", children }: ModalProp
               type="button"
               onClick={onClose}
               aria-label={`Close ${title}`}
-              className="absolute top-[max(0.875rem,env(safe-area-inset-top))] right-3.5 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-sea-900/10 bg-white/95 text-ink-900 shadow-md backdrop-blur-xs transition hover:bg-sea-50 hover:text-sea-700 sm:top-3.5"
+              className="absolute top-[max(0.875rem,env(safe-area-inset-top))] right-3.5 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-ocean-900/10 bg-white/95 text-ink-900 shadow-md backdrop-blur-xs transition hover:bg-brand-50 hover:text-brand-600 sm:top-3.5"
             >
               <XIcon className="h-5 w-5" />
             </button>

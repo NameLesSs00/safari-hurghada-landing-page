@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto } from "next/font/google";
+import { Montez, Roboto } from "next/font/google";
 import { Toaster } from "sonner";
 import { MotionShell } from "@/components/ui/MotionShell";
 import { siteConfig } from "@/lib/site";
@@ -12,8 +12,15 @@ const roboto = Roboto({
   display: "swap",
 });
 
+const montez = Montez({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-montez",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#239CA7",
+  themeColor: "#F36F21",
   width: "device-width",
   initialScale: 1,
 };
@@ -42,11 +49,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/brand/icon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/brand/icon-270.png", sizes: "270x270", type: "image/png" },
+      { url: "/favicon.ico" },
+      { url: "/brand/icon.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/brand/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
     type: "website",
@@ -57,11 +63,11 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/og-best-tours-red-sea.jpg",
-        width: 1024,
-        height: 1024,
-        type: "image/jpeg",
-        alt: "Discover Hurghada — Best Tours & Red Sea Adventures",
+        url: "/images/sections/hero.webp",
+        width: 1200,
+        height: 800,
+        type: "image/webp",
+        alt: "Safari Hurghada — Desert Safaris & Red Sea Excursions",
       },
     ],
   },
@@ -71,8 +77,8 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/og-best-tours-red-sea.jpg",
-        alt: "Discover Hurghada — Best Tours & Red Sea Adventures",
+        url: "/images/sections/hero.webp",
+        alt: "Safari Hurghada — Desert Safaris & Red Sea Excursions",
       },
     ],
   },
@@ -89,14 +95,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${roboto.variable} h-full antialiased`}
+      className={`${roboto.variable} ${montez.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-sand-50 text-ink-900">
+      <body className="flex min-h-full flex-col bg-surface-50 text-ink-900">
         <MotionShell>{children}</MotionShell>
         <Toaster position="bottom-right" richColors closeButton />
       </body>

@@ -1,43 +1,65 @@
-export type TripCategory = "Islands" | "Sea" | "Desert" | "History";
-
-export interface TripPrice {
-  amount: number;
-  currency: "EUR";
-  unit: "person";
+export interface ApiTripImage {
+  id: number;
+  imageUrl: string;
+  isPrimary: boolean;
 }
 
-export interface TripDuration {
-  value: number;
-  unit: "hours" | "days";
+export interface ApiDestinationInfo {
+  id: number;
+  name: string | null;
+  imageUrl: string | null;
+  isFeatured: boolean;
 }
 
-export interface ItineraryStep {
-  time: string;
-  title: string;
+export interface ApiTrip {
+  id: number;
+  markerID: string;
+  destinationInfo: ApiDestinationInfo | null;
+  destination: string | null;
+  name: string;
   description: string;
-}
-
-export interface Trip {
-  id: string;
-  slug: string;
-  title: string;
-  category: TripCategory;
-  tagline: string;
-  shortDescription: string;
-  description: string[];
-  price: TripPrice;
-  startTime: string;
-  duration: TripDuration;
-  pickup: string;
-  groupSize: string;
-  rating: number;
-  reviews: number;
-  images: string[];
+  timeFrom: string;
+  durationValue: number;
+  durationTypeName: string;
+  adultPrice: number;
+  childPrice: number;
+  currencyName: string;
+  isActive: boolean;
+  tripTypeName: string;
+  createdBy: string;
+  createdAt: string;
   highlights: string[];
-  itinerary: ItineraryStep[];
   includes: string[];
   excludes: string[];
   whatToBring: string[];
-  featured: boolean;
-  badge: string | null;
+  availableDays: string[];
+  images: ApiTripImage[];
+}
+
+export interface ApiTripsResponse {
+  success: boolean;
+  message: string;
+  data: ApiTrip[];
+}
+
+export interface Trip {
+  id: number;
+  markerID: string;
+  title: string;
+  category: string;
+  destination: string;
+  shortDescription: string;
+  descriptionParagraphs: string[];
+  adultPrice: number;
+  childPrice: number;
+  currency: string;
+  startTime: string;
+  durationValue: number;
+  durationUnit: string;
+  images: string[];
+  highlights: string[];
+  includes: string[];
+  excludes: string[];
+  whatToBring: string[];
+  availableDays: string[];
 }

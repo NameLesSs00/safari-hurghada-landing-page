@@ -10,10 +10,20 @@ interface DatePickerProps {
   required?: boolean;
   value: string; // YYYY-MM-DD
   onChange: (value: string) => void;
+  availableDays?: string[];
   error?: string;
 }
 
 const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const FULL_WEEKDAYS = [
+  "sunday",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+];
 const MONTHS = [
   "January",
   "February",
@@ -60,10 +70,12 @@ export function DatePicker({
   required,
   value,
   onChange,
+  availableDays,
   error,
 }: DatePickerProps) {
   const [open, setOpen] = useState(false);
   const [tomorrowIso, setTomorrowIso] = useState("");
+  const [nextAvailableIso, setNextAvailableIso] = useState("");
   const [viewYear, setViewYear] = useState<number>(2026);
   const [viewMonth, setViewMonth] = useState<number>(11);
   const [minYearMonth, setMinYearMonth] = useState<{ year: number; month: number }>({
@@ -73,6 +85,18 @@ export function DatePicker({
 
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const allowedWeekdayIndexes = useMemo(() => {
+    if (!availableDays || availableDays.length === 0 || availableDays.length >= 7) {
+      return null; // all days allowed
+    }
+    const set = new Set<number>();
+    for (const day of availableDays) {
+      const idx = FULL_WEEKDAYS.indexOf(day.trim().toLowerCase());
+      if (idx !== -1) set.add(idx);
+    }
+    return set.size > 0 ? set : null;
+  }, [availableDays]);
+
   useEffect(() => {
     const tomorrow = new Date();
     tomorrow.setHours(0, 0, 0, 0);
@@ -80,6 +104,16 @@ export function DatePicker({
     const tIso = toIso(tomorrow);
     setTomorrowIso(tIso);
     setMinYearMonth({ year: tomorrow.getFullYear(), month: tomorrow.getMonth() });
+
+    // Compute next valid bookable date respecting availableDays
+    const probe = new Date(tomorrow);
+    for (let i = 0; i < 14; i++) {
+      if (!allowedWeekdayIndexes || allowedWeekdayIndexes.has(probe.getDay())) {
+        setNextAvailableIso(toIso(probe));
+        break;
+      }
+      probe.setDate(probe.getDate() + 1);
+    }
 
     const selected = parseIso(value);
     if (selected) {
@@ -89,7 +123,7 @@ export function DatePicker({
       setViewYear(tomorrow.getFullYear());
       setViewMonth(tomorrow.getMonth());
     }
-  }, [value]);
+  }, [value, allowedWeekdayIndexes]);
 
   useEffect(() => {
     if (!open) return;
@@ -121,12 +155,15 @@ export function DatePicker({
 
     for (let i = 0; i < firstDay; i++) cells.push(null);
     for (let day = 1; day <= daysInMonth; day++) {
-      const iso = toIso(new Date(viewYear, viewMonth, day));
-      const disabled = tomorrowIso ? iso < tomorrowIso : false;
-      cells.push({ iso, day, disabled });
+      const dateObj = new Date(viewYear, viewMonth, day);
+      const iso = toIso(dateObj);
+      const isPastOrToday = tomorrowIso ? iso < tomorrowIso : false;
+      const isDayUnavailable =
+        allowedWeekdayIndexes !== null && !allowedWeekdayIndexes.has(dateObj.getDay());
+      cells.push({ iso, day, disabled: isPastOrToday || isDayUnavailable });
     }
     return cells;
-  }, [viewYear, viewMonth, tomorrowIso]);
+  }, [viewYear, viewMonth, tomorrowIso, allowedWeekdayIndexes]);
 
   const canGoPrev =
     viewYear > minYearMonth.year ||
@@ -166,22 +203,22 @@ export function DatePicker({
         onClick={() => setOpen((o) => !o)}
         className={`flex w-full items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left transition ${
           error
-            ? "border-coral-500 bg-coral-50/50"
+            ? "border-brand-600 bg-brand-50/70"
             : open
-              ? "border-sea-500 bg-sea-50 ring-2 ring-sea-500/20"
-              : "border-sea-900/10 bg-sea-50/70 hover:border-sea-400/60"
+              ? "border-brand-500 bg-brand-50/60 ring-2 ring-brand-500/20"
+              : "border-ocean-900/10 bg-surface-100 hover:border-brand-400/70"
         }`}
       >
         <span
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white shadow-2xs ${
-            error ? "text-coral-500" : "text-sea-600"
+            error ? "text-brand-600" : "text-brand-500"
           }`}
         >
           <CalendarIcon className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1 leading-tight">
           <span className="block text-[11px] font-semibold text-ink-500">
-            {label} {required && <span className="text-coral-500">*</span>}
+            {label} {required && <span className="text-brand-500">*</span>}
           </span>
           <span
             className={`mt-0.5 block truncate text-xs font-bold ${
@@ -194,7 +231,7 @@ export function DatePicker({
       </button>
 
       {error && (
-        <p className="mt-1 text-[11px] font-medium text-coral-600">{error}</p>
+        <p className="mt-1 text-[11px] font-medium text-brand-600">{error}</p>
       )}
 
       <AnimatePresence>
@@ -206,7 +243,7 @@ export function DatePicker({
             transition={{ duration: 0.16, ease: "easeOut" }}
             role="dialog"
             aria-label="Choose trip date"
-            className="absolute right-0 z-50 mt-2 w-[290px] rounded-2xl border border-sea-900/10 bg-white p-4 shadow-2xl sm:w-[300px]"
+            className="absolute right-0 z-50 mt-2 w-[290px] rounded-2xl border border-ocean-900/10 bg-white p-4 shadow-2xl sm:w-[300px]"
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-2 pb-3">
@@ -219,7 +256,7 @@ export function DatePicker({
                   aria-label="Previous month"
                   disabled={!canGoPrev}
                   onClick={goPrevMonth}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-sea-900/10 bg-sand-50 text-ink-900 transition hover:bg-sea-50 hover:text-sea-700 disabled:opacity-35"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-ocean-900/10 bg-surface-100 text-ink-900 transition hover:bg-brand-50 hover:text-brand-600 disabled:opacity-35"
                 >
                   <ChevronLeftIcon className="h-4 w-4" />
                 </button>
@@ -227,7 +264,7 @@ export function DatePicker({
                   type="button"
                   aria-label="Next month"
                   onClick={goNextMonth}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-sea-900/10 bg-sand-50 text-ink-900 transition hover:bg-sea-50 hover:text-sea-700"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-ocean-900/10 bg-surface-100 text-ink-900 transition hover:bg-brand-50 hover:text-brand-600"
                 >
                   <ChevronRightIcon className="h-4 w-4" />
                 </button>
@@ -251,7 +288,7 @@ export function DatePicker({
               {calendarCells.map((cell, i) => {
                 if (!cell) return <span key={`empty-${i}`} className="h-9 w-9" />;
                 const isSelected = cell.iso === value;
-                const isTomorrow = cell.iso === tomorrowIso;
+                const isNextAvail = cell.iso === nextAvailableIso;
                 return (
                   <button
                     key={cell.iso}
@@ -260,12 +297,12 @@ export function DatePicker({
                     onClick={() => selectDate(cell.iso)}
                     className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold transition ${
                       isSelected
-                        ? "bg-sea-600 font-bold text-white shadow-sm"
+                        ? "bg-brand-500 font-bold text-white shadow-sm"
                         : cell.disabled
                           ? "cursor-not-allowed text-ink-300/70 line-through"
-                          : isTomorrow
-                            ? "border border-sea-400 bg-sea-50 text-sea-800 hover:bg-sea-100"
-                            : "text-ink-900 hover:bg-sand-100 hover:text-sea-800"
+                          : isNextAvail
+                            ? "border border-brand-400 bg-brand-50 text-brand-700 hover:bg-brand-100"
+                            : "text-ink-900 hover:bg-surface-100 hover:text-brand-600"
                     }`}
                   >
                     {cell.day}
@@ -275,15 +312,15 @@ export function DatePicker({
             </div>
 
             {/* Quick actions footer */}
-            <div className="mt-3 flex items-center justify-between border-t border-sea-900/10 pt-3">
+            <div className="mt-3 flex items-center justify-between border-t border-ocean-900/10 pt-3">
               <button
                 type="button"
                 onClick={() => {
-                  if (tomorrowIso) selectDate(tomorrowIso);
+                  if (nextAvailableIso) selectDate(nextAvailableIso);
                 }}
-                className="rounded-full bg-sea-50 px-3 py-1 text-xs font-bold text-sea-700 transition hover:bg-sea-100"
+                className="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-600 transition hover:bg-brand-100"
               >
-                Tomorrow
+                {nextAvailableIso === tomorrowIso ? "Tomorrow" : "Next Available"}
               </button>
               <button
                 type="button"
@@ -291,7 +328,7 @@ export function DatePicker({
                   onChange("");
                   setOpen(false);
                 }}
-                className="text-xs font-semibold text-ink-500 transition hover:text-coral-600"
+                className="text-xs font-semibold text-ink-500 transition hover:text-brand-600"
               >
                 Clear
               </button>

@@ -8,9 +8,9 @@ import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 export function CTA() {
   return (
-    <section id="contact" aria-labelledby="cta-heading" className="py-16 sm:py-24">
+    <section id="contact" aria-labelledby="cta-heading" className="bg-white py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-sea-950 px-6 py-16 text-center shadow-2xl sm:px-14 sm:py-24">
+        <div className="relative isolate overflow-hidden rounded-[2rem] bg-ocean-950 px-6 py-16 text-center shadow-2xl sm:px-14 sm:py-24">
           {/* Hurghada Marina background photo with subtle motion */}
           <motion.div
             initial={{ scale: 1.06 }}
@@ -20,23 +20,23 @@ export function CTA() {
             className="pointer-events-none absolute inset-0 -z-20"
           >
             <Image
-              src="/images/sections/cta.jpg"
-              alt="Hurghada Marina boats and palm trees at golden hour"
+              src="/images/sections/cta.webp"
+              alt="Desert quad bike convoy riding through golden Hurghada sand with Safari Hurghada"
               fill
               sizes="(max-width: 1280px) 100vw, 1216px"
               quality={85}
               draggable={false}
-              className="select-none object-cover object-center opacity-50"
+              className="select-none object-cover object-[center_35%] opacity-55"
             />
           </motion.div>
-          <div className="absolute inset-0 -z-10 bg-gradient-to-br from-sea-950/90 via-sea-900/78 to-sea-800/72" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-br from-ocean-950/88 via-ocean-900/72 to-ocean-600/62" />
 
-          {/* Ambient animated glow */}
+          {/* Ambient warm orange glow */}
           <motion.div
             aria-hidden="true"
             animate={{ opacity: [0.3, 0.55, 0.3], scale: [1, 1.08, 1] }}
             transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-sun-400/30 blur-3xl"
+            className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-brand-500/30 blur-3xl"
           />
 
           <motion.div
@@ -46,20 +46,20 @@ export function CTA() {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="mx-auto max-w-2xl"
           >
-            <span className="inline-flex items-center rounded-full bg-sun-400 px-4 py-1.5 text-xs font-extrabold leading-none tracking-wider text-ink-900 uppercase shadow-sm">
-              Discover More
+            <span className="inline-flex items-center rounded-full bg-brand-500 px-4 py-1.5 text-xs font-extrabold leading-none tracking-wider text-white uppercase shadow-sm">
+              Safari Hurghada
             </span>
 
             <h2
               id="cta-heading"
               className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
             >
-              Ready for Your Red Sea Adventure?
+              Ready for Your Next Adventure?
             </h2>
 
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-sand-100/90 sm:text-lg">
-              Explore our full Hurghada travel guide for top hotels, beaches, restaurants,
-              and insider tips — or message us directly on WhatsApp to plan your trips.
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-ocean-100/90 sm:text-lg">
+              Explore our full catalog of Egypt tours, destinations, travel blogs, and
+              reviews on our main website — or message us directly on WhatsApp.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
@@ -67,7 +67,7 @@ export function CTA() {
                 href={siteConfig.mainSite}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-12 items-center gap-2 rounded-full bg-coral-500 px-7 text-sm font-semibold text-white shadow-lg transition hover:bg-coral-600 active:scale-[0.98]"
+                className="group inline-flex h-12 items-center gap-2 rounded-full bg-brand-500 px-7 text-sm font-semibold text-white shadow-lg transition hover:bg-brand-600 active:scale-[0.98]"
               >
                 <span>Visit Our Main Site</span>
                 <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

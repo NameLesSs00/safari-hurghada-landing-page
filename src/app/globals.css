@@ -1,48 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand: sampled from the official Discover Hurghada logo */
-  --color-sea-50: #eefafb;
-  --color-sea-100: #d3f1f3;
-  --color-sea-200: #a9e2e6;
-  --color-sea-300: #74ccd3;
-  --color-sea-400: #3fb3bd;
-  --color-sea-500: #239ca7;
-  --color-sea-600: #1d7f89;
-  --color-sea-700: #1c6770;
-  --color-sea-800: #1c545c;
-  --color-sea-900: #1a464d;
-  --color-sea-950: #0b2d33;
+  /* Safari Hurghada official brand palette (from safarihurghada.net) */
+  --color-brand-50: #fff4ed;
+  --color-brand-100: #ffe4d1;
+  --color-brand-200: #ffc5a1;
+  --color-brand-400: #f78c4d;
+  --color-brand-500: #f36f21;
+  --color-brand-600: #df5d10;
+  --color-brand-700: #bc4909;
 
-  --color-coral-50: #fdf1ec;
-  --color-coral-100: #fbdccf;
-  --color-coral-400: #f07a50;
-  --color-coral-500: #e85d2e;
-  --color-coral-600: #d14a1d;
-  --color-coral-700: #ad3a14;
+  --color-ocean-50: #eff7fa;
+  --color-ocean-100: #d6edf4;
+  --color-ocean-200: #aedbe8;
+  --color-ocean-500: #0c89ad;
+  --color-ocean-600: #087393;
+  --color-ocean-700: #09587a;
+  --color-ocean-800: #094568;
+  --color-ocean-900: #09355d;
+  --color-ocean-950: #06213c;
 
-  --color-sun-50: #fef6ea;
-  --color-sun-100: #fde8c8;
-  --color-sun-300: #f9c27a;
-  --color-sun-400: #f6a643;
-  --color-sun-500: #eb8f1f;
+  --color-surface-50: #ffffff;
+  --color-surface-100: #f5f9ff;
+  --color-surface-200: #ebf2fc;
 
-  --color-sand-50: #fffbf4;
-  --color-sand-100: #fdf6e9;
-  --color-sand-200: #f8ead0;
-
-  --color-ink-900: #10272c;
-  --color-ink-700: #33494e;
-  --color-ink-500: #5f7377;
-  --color-ink-300: #a3b2b5;
+  --color-ink-900: #1e232a;
+  --color-ink-700: #2d333a;
+  --color-ink-500: #535764;
+  --color-ink-400: #757b8a;
+  --color-ink-300: #b2b7c2;
 
   --color-whatsapp: #1fa855;
   --color-whatsapp-hover: #178b45;
 
   --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-montez), cursive;
 
-  --shadow-card: 0 1px 2px rgb(16 39 44 / 0.04), 0 8px 24px -8px rgb(16 39 44 / 0.12);
-  --shadow-card-hover: 0 2px 4px rgb(16 39 44 / 0.06), 0 20px 40px -12px rgb(16 39 44 / 0.22);
+  --shadow-card: 0 1px 2px rgb(9 53 93 / 0.05), 0 10px 26px -10px rgb(9 53 93 / 0.14);
+  --shadow-card-hover: 0 4px 10px rgb(9 53 93 / 0.08), 0 22px 44px -12px rgb(9 53 93 / 0.22);
 }
 
 @layer base {
@@ -78,16 +73,17 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scrollbar-width: thin;
-  scrollbar-color: rgb(35 156 167 / 0.45) transparent;
+  scrollbar-color: rgb(243 111 33 / 0.5) transparent;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgb(35 156 167 / 0.4) transparent;
+  scrollbar-color: rgb(243 111 33 / 0.45) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -100,20 +96,21 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgb(35 156 167 / 0.4);
+  background-color: rgb(243 111 33 / 0.45);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgb(29 127 137 / 0.65);
+  background-color: rgb(223 93 16 / 0.7);
 }
 
 body {
-  background: var(--color-sand-50);
+  background: var(--color-surface-50);
   color: var(--color-ink-900);
   font-family: var(--font-sans);
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
@@ -122,7 +119,7 @@ section[id] {
 }
 
 ::selection {
-  background: var(--color-sea-200);
+  background: var(--color-brand-100);
   color: var(--color-ink-900);
 }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import type { Trip } from "@/types/trip";
-import { formatDuration, formatPrice } from "@/lib/format";
+import { formatDuration, formatMoney } from "@/lib/format";
 import { Modal } from "@/components/ui/Modal";
 import { BookingForm } from "@/components/trips/BookingForm";
 import { ClockIcon } from "@/components/ui/Icons";
@@ -21,21 +21,27 @@ export function BookingModal({ trip, onClose }: BookingModalProps) {
     >
       {trip && (
         <div className="flex h-full min-h-0 flex-col sm:h-auto sm:max-h-[90dvh]">
-          <div className="shrink-0 border-b border-sea-900/10 bg-sand-100 px-5 py-4 pr-14">
-            <span className="inline-flex items-center rounded-full bg-sea-600 px-3 py-1 text-[11px] font-bold leading-none text-white uppercase">
+          <div className="shrink-0 border-b border-ocean-900/10 bg-surface-100 px-5 py-4 pr-14">
+            <span className="inline-flex items-center rounded-full bg-brand-500 px-3 py-1 text-[11px] font-bold leading-none text-white uppercase">
               WhatsApp Booking
             </span>
-            <h2 className="mt-1 text-lg font-bold leading-snug text-ink-900">
+            <h2 className="mt-1.5 text-lg font-bold leading-snug text-ink-900">
               {trip.title}
             </h2>
             <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-ink-700">
-              <span className="font-bold text-coral-600">
-                {formatPrice(trip.price)}{" "}
-                <span className="font-normal text-ink-500">/ {trip.price.unit}</span>
+              <span className="font-bold text-brand-600">
+                {formatMoney(trip.adultPrice, trip.currency)}{" "}
+                <span className="font-normal text-ink-500">/ adult</span>
               </span>
+              {trip.childPrice > 0 && (
+                <span className="font-semibold text-ocean-700">
+                  {formatMoney(trip.childPrice, trip.currency)}{" "}
+                  <span className="font-normal text-ink-500">/ child</span>
+                </span>
+              )}
               <span className="inline-flex items-center gap-1 text-ink-500">
-                <ClockIcon className="h-3.5 w-3.5 text-sea-600" />
-                {trip.startTime} · {formatDuration(trip.duration)}
+                <ClockIcon className="h-3.5 w-3.5 text-brand-500" />
+                {trip.startTime} · {formatDuration(trip.durationValue, trip.durationUnit)}
               </span>
             </div>
           </div>

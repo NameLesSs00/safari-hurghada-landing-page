@@ -108,7 +108,7 @@ export function Gallery({ images, title }: GalleryProps) {
   return (
     <div className="space-y-3 select-none">
       {/* Main image stage: all images share the same direct URL so switching is instant */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-sea-950 sm:aspect-[16/9]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-ocean-950 sm:aspect-[16/9]">
         {images.map((src, i) => (
           <img
             key={`${src}-${i}`}
@@ -168,7 +168,7 @@ export function Gallery({ images, title }: GalleryProps) {
               aria-label="Next photo"
               className={`absolute top-1/2 right-3 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full shadow-md transition active:scale-95 ${
                 safeIndex < images.length - 1
-                  ? "bg-coral-500 text-white hover:bg-coral-600"
+                  ? "bg-brand-500 text-white hover:bg-brand-600"
                   : "bg-white/95 text-ink-900 hover:bg-white"
               }`}
             >
@@ -191,9 +191,9 @@ export function Gallery({ images, title }: GalleryProps) {
               onClick={() => setIndex(i)}
               aria-label={`View photo ${i + 1}`}
               aria-current={i === safeIndex ? "true" : undefined}
-              className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border-2 bg-sea-950 transition ${
+              className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border-2 bg-ocean-950 transition ${
                 i === safeIndex
-                  ? "border-sea-500 opacity-100 ring-2 ring-sea-500/30"
+                  ? "border-brand-500 opacity-100 ring-2 ring-brand-500/30"
                   : "border-transparent opacity-65 hover:opacity-100"
               }`}
             >
@@ -277,7 +277,7 @@ export function Gallery({ images, title }: GalleryProps) {
                   aria-label="Next photo"
                   className={`absolute top-1/2 right-4 z-30 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full shadow-lg transition ${
                     safeIndex < images.length - 1
-                      ? "bg-coral-500 text-white hover:bg-coral-600"
+                      ? "bg-brand-500 text-white hover:bg-brand-600"
                       : "bg-white/15 text-white backdrop-blur-xs hover:bg-white/25"
                   }`}
                 >
