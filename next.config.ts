@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    unoptimized: true,
     qualities: [75, 85],
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
