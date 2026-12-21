@@ -108,26 +108,7 @@ export default function RootLayout({
       className={`${roboto.variable} ${montez.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <script
-          async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-5VVB68WB"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`,
-          }}
-        />
-      </head>
       <body className="flex min-h-full flex-col bg-surface-50 text-ink-900">
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-5VVB68WB"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
         <MotionShell>{children}</MotionShell>
         <Toaster position="bottom-right" richColors closeButton />
       </body>
